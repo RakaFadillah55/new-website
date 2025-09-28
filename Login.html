@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <style>
+    :root {
+      --login-btn-bg: #0077ff;
+      --login-btn-text: #ffffff;
+      --toggle-btn-bg: rgba(49, 49, 49, 0.6);
+      --toggle-btn-text: #fff;
+    }
+
+    body.dark {
+      --login-btn-bg: #868686;
+      --login-btn-text: #ffffff;
+      --toggle-btn-bg: rgba(223, 223, 223, 0.5);
+      --toggle-btn-text: #fff;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("picture/mclaren\ bluee.png") no-repeat center center/cover;
+      transition: background 0.8s ease;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+    }
+
+    .login-box {
+     width: 280px;
+     padding: 30px;
+     border-radius: 20px;
+     text-align: center;
+     backdrop-filter: blur(20px) saturate(180%);
+     background: linear-gradient(135deg, rgba(223, 223, 223, 0.6), rgba(255,255,255,0.25));
+     box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+     color: white;
+     transition: all 0.8s ease;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0 20px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .links a:hover {
+      color: rgb(176, 176, 176);
+    }
+
+    .login-btn {
+      display: block;
+      width: 100%;
+      padding: 12px 0;
+      margin-top: 15px;
+      border-radius: 10px;
+      background: var(--login-btn-bg);
+      color: var(--login-btn-text);
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.5s ease;
+    }
+
+    .login-btn:hover {
+      opacity: 0.8;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--toggle-btn-bg);
+      backdrop-filter: blur(10px);
+      color: var(--toggle-btn-text);
+      font-weight: 600;
+      transition: all 0.5s ease;
+    }
+
+    .toggle-btn:hover {
+      opacity: 0.8;
+    }
+
+    body.dark {
+      background: url("picture/mclaren red.png") no-repeat center center/cover;
+    }
+
+    body.dark .login-box {
+      background: linear-gradient(135deg, rgba(49, 49, 49, 0.6), rgba(0, 0, 0, 0.25));
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-btn" id="toggleBtn" onclick="toggleMode()">Dark Mode</button>
+
+  <div class="login-box">
+    <h1>Login</h1>
+    <input type="text" placeholder="Username" required>
+    <input type="password" placeholder="Password" required>
+
+    <div class="links">
+      <a href="#">Sign Up</a>
+      <a href="#">Forgot Password?</a>
+    </div>
+
+    <a href="Car.html" class="login-btn">Login</a>
+  </div>
+
+  <script>
+    let isDark = false;
+    const toggleBtn = document.getElementById("toggleBtn");
+
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+      isDark = !isDark;
+      toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+  </script>
+</body>
+</html>

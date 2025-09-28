@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Cars</title>
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family: "Poppins", sans-serif;}
+    body {
+      background:#f8f9fa;
+      color:#222;
+      opacity:0;
+      animation: fadeInPage 1s forwards;
+      transition: background 0.8s ease, color 0.8s ease;
+    }
+
+    @keyframes fadeInPage { to {opacity:1;} }
+    @keyframes fadeOutPage { to {opacity:0;} }
+    @keyframes smoothShow {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:20px 50px; background:white; box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+    header h1 {font-size:22px; font-weight:600;}
+
+    .toggle-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #0077ff;
+      color: white;
+      font-weight: 600;
+      transition: all 0.5s ease;
+    }
+
+    .hero {
+      position:relative; text-align:center; color:white;
+    }
+    .hero img {
+      width:100%; height:400px; object-fit:cover; border-radius:15px;
+    }
+    .hero h2 {
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      font-size:32px; font-weight:700; text-shadow:0 4px 8px rgba(0,0,0,0.6);
+    }
+
+    .browse-type { padding: 30px 50px; }
+    .browse-type h2 { font-size: 22px; font-weight: 600; margin-bottom: 15px; }
+
+    .type-scroll {
+      display: flex; gap: 20px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 10px;
+    }
+    .type-card {
+      min-width: 200px; border-radius: 12px; overflow: hidden;
+      background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      cursor: pointer; transition: transform 0.3s ease;
+      flex-shrink: 0; text-align: center;
+    }
+    .type-card:hover { transform: scale(1.05); }
+    .type-card img { width: 100%; height: 130px; object-fit: cover; }
+    .type-card h3 { padding: 10px; font-size: 16px; font-weight: 600; }
+
+    .gallery {
+      display:none; grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:20px; padding:20px 50px;
+      opacity:0; transform:translateY(20px);
+      transition:opacity 0.6s ease, transform 0.6s ease;
+    }
+    .gallery.active {
+      display:grid; opacity:1; transform:translateY(0);
+      animation: smoothShow 0.6s;
+    }
+
+    ::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120,120,120,0.4);
+      border-radius: 20px;
+      transition: background 0.3s ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120,120,120,0.7);
+    }
+
+    body.dark ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    body.dark ::-webkit-scrollbar-thumb {
+      background: rgba(200,200,200,0.4);
+    }
+    body.dark ::-webkit-scrollbar-thumb:hover {
+      background: rgba(200,200,200,0.7);
+    }
+
+
+    .car-card {
+      background:white; border-radius:15px; overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.1); text-align:center;
+      cursor:pointer; transition: transform 0.3s ease;
+    }
+    .car-card img { width:100%; height:180px; object-fit:cover; }
+    .car-card:hover { transform: scale(1.05); }
+
+    body.dark { background:#121212; color:#f1f1f1; }
+    body.dark header { background:#1f1f1f; color:#f1f1f1; }
+    body.dark .type-card, body.dark .car-card { background:#2a2a2a; color:#f1f1f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LuxuryCars</h1>
+    <button class="toggle-btn" id="modeToggle" onclick="toggleMode()">Dark Mode</button>
+  </header>
+
+  <section class="hero">
+    <img src="picture/Rolls-Royce Ghost.jpg" alt="Hero">
+    <h2>Find the Perfect Car for Your Lifestyle</h2>
+  </section>
+
+  <section class="browse-type">
+    <h2>Browse by Type</h2>
+    <div class="type-scroll">
+      <div class="type-card" onclick="showGallery('hypercar')">
+        <img src="picture/hypercar.jpg"><h3>Hypercar</h3>
+      </div>
+      <div class="type-card" onclick="showGallery('sportcar')">
+        <img src="picture/supercar.jpg"><h3>Sportcar</h3>
+      </div>
+      <div class="type-card" onclick="showGallery('sedan')">
+        <img src="picture/sedan.jpg"><h3>Sedan</h3>
+      </div>
+      <div class="type-card" onclick="showGallery('coupe')">
+        <img src="picture/coupe.jpg"><h3>Coupe</h3>
+      </div>
+      <div class="type-card" onclick="showGallery('wagon')">
+        <img src="picture/wagon.jpg"><h3>Wagon</h3>
+      </div>
+      <div class="type-card" onclick="showGallery('suv')">
+        <img src="picture/suv.jpg"><h3>SUV</h3>
+      </div>
+      <div class="type-card" onclick="showGallery('hatchback')">
+        <img src="picture/hatchback.jpg"><h3>Hatchback</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY PER KATEGORI -->
+  <section id="hypercar" class="gallery">
+    <div class="car-card"><img src="picture/buggati chiron.jpg"><h3>Bugatti Chiron</h3></div>
+    <div class="car-card"><img src="picture/koinegseg.jpg"><h3>Koenigsegg Jesko</h3></div>
+  </section>
+
+  <section id="sportcar" class="gallery">
+    <div class="car-card"><img src="picture/mclaren P1.jpg"><h3>Mclaren P1</h3></div>
+    <div class="car-card"><img src="picture/Lamborghini hurracan.jpg"><h3>Porsche 911</h3></div>
+  </section>
+
+  <section id="sedan" class="gallery">
+    <div class="car-card"><img src="picture/BMW 750i.jpg"><h3>BMW M Power</h3></div>
+    <div class="car-card"><img src="picture/Mercedes Benz GT63 AMG.jpg"><h3>Mercedes Benz GT63 AMG</h3></div>
+  </section>
+
+  <section id="coupe" class="gallery">
+    <div class="car-card"><img src="picture/Audi R8.jpg"><h3>Audi R8</h3></div>
+    <div class="car-card"><img src="picture/BMW M4 Coupe.jpg"><h3>BMW M4 Coupe</h3></div>
+  </section>
+
+  <section id="wagon" class="gallery">
+    <div class="car-card"><img src="picture/BMW M4 WAGON.jpg"><h3>BMW M4 Wagon</h3></div>
+    <div class="car-card"><img src="picture/Audi RS6 Avant.jpg"><h3>Audi RS6 Avant</h3></div>
+  </section>
+
+  <section id="suv" class="gallery">
+    <div class="car-card"><img src="picture/Lamborghini Urus.jpg"><h3>Lamborghini Urus</h3></div>
+    <div class="car-card"><img src="picture/Rolls-Royce Cullinan.jpg"><h3> RollsRoyce Cullinan</h3></div>
+  </section>
+
+  <section id="hatchback" class="gallery">
+    <div class="car-card"><img src="picture/Mazda 3 Hatchback.jpg"><h3>Ford Focus ST</h3></div>
+    <div class="car-card"><img src="picture/Civic Hatchback.jpg"><h3>Civic Turbo</h3></div>
+    
+  </section>
+
+  <script>
+    function showGallery(type) {
+      document.querySelectorAll(".gallery").forEach(g => g.classList.remove("active"));
+      document.getElementById(type).classList.add("active");
+      window.scrollTo({ top: document.getElementById(type).offsetTop - 100, behavior: "smooth" });
+    }
+
+    let isDark = false;
+    const toggleBtn = document.getElementById("modeToggle");
+    function toggleMode() {
+      document.body.classList.toggle("dark");
+      isDark = !isDark;
+      toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+  </script>
+</body>
+</html>
